@@ -18,18 +18,24 @@ export class RegisterComponent {
   isLoading    = false;
   showPassword = false;
 
-  form: {
-    nom?:        string;
-    prenom?:     string;
-    telephone?:  string;
-    ville?:      string;
-    startup?:    string;
-    secteur?:    string;
-    nbStartups?: string;
-    roleAdmin?:  string;
-    email?:      string;
-    password?:   string;
-  } = {};
+ form: {
+  nom?: string;
+  prenom?: string;
+  telephone?: string;
+  ville?: string;
+  startup?: string;
+  secteur?: string;
+
+  nomOrganisation?: string;
+  secteurIncubateur?: string;
+  nbStartups?: number;
+  anneesExperience?: number;
+
+  roleAdmin?: string;
+
+  email?: string;
+  password?: string;
+} = {};
 
   apiUrl = 'http://localhost:8083/api/auth/register';
 
@@ -93,26 +99,38 @@ export class RegisterComponent {
     }
 
     if (this.selectedRole === 'INCUBATEUR') {
-      user = {
-        ...user,
-        nomOrganisation:   this.form.nom,
-        secteurIncubateur: this.form.secteur,
-        nbStartups:        this.form.nbStartups
-      };
-    }
+
+  user = {
+    ...user,
+
+    nom: this.form.nomOrganisation,
+
+    secteurIncubateur: this.form.secteurIncubateur,
+
+    nbStartups: this.form.nbStartups
+  };
+}
 
     if (this.selectedRole === 'EXPERT') {
-      user = {
-        ...user,
-        nom:          this.form.nom,
-        prenom:       this.form.prenom,
-        telephone:    this.form.telephone,
-        secteur:      this.form.secteur,
-        experience:   this.form.nbStartups,
-        organisation: this.form.startup,
-        linkedin:     this.form.roleAdmin
-      };
-    }
+
+  user = {
+    ...user,
+
+    nom: this.form.nom,
+
+    prenom: this.form.prenom,
+
+    telephone: this.form.telephone,
+
+    secteur: this.form.secteur,
+
+    anneesExperience: this.form.anneesExperience,
+
+    startup: this.form.startup,
+
+    roleAdmin: this.form.roleAdmin
+  };
+}
 
     if (this.selectedRole === 'ADMIN') {
       user = {

@@ -127,14 +127,14 @@
               <label class="field-label">Nom de l'organisation <span class="req">*</span></label>
               <div class="input-wrap">
                 <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-                <input [(ngModel)]="form.nom" placeholder="Centre d'innovation Tunis" name="org" />
+                <input [(ngModel)]="form.nomOrganisation" placeholder="Centre d'innovation Tunis" name="org" />
               </div>
             </div>
             <div class="field-group">
               <label class="field-label">Secteur principal</label>
               <div class="input-wrap">
                 <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
-                <input [(ngModel)]="form.secteur" placeholder="Tech, Agri, Santé..." name="secteur" />
+                <input [(ngModel)]="form.secteurIncubateur" placeholder="Tech, Agri, Santé..." name="secteurIncubateur" />
               </div>
             </div>
           </div>
@@ -143,19 +143,13 @@
           <div class="fields" *ngIf="selectedRole === 'EXPERT'">
             <div class="field-row">
               <div class="field-group">
-                <label class="field-label">Nom <span class="req">*</span></label>
+                <label class="field-label">Nom Complet<span class="req">*</span></label>
                 <div class="input-wrap">
                   <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
                   <input [(ngModel)]="form.nom" placeholder="Ben Salah" name="nom" />
                 </div>
               </div>
-              <div class="field-group">
-                <label class="field-label">Prénom <span class="req">*</span></label>
-                <div class="input-wrap">
-                  <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                  <input [(ngModel)]="form.prenom" placeholder="Sonia" name="prenom" />
-                </div>
-              </div>
+              
             </div>
             <div class="field-group">
               <label class="field-label">Domaine d'expertise <span class="req">*</span></label>
@@ -235,7 +229,7 @@
               <label class="field-label">Années d'expérience</label>
               <div class="input-wrap">
                 <svg class="input-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-                <input [(ngModel)]="form.nbStartups" type="number" min="0" placeholder="ex: 8" name="experience" />
+                <input [(ngModel)]="form.anneesExperience" type="number" min="0" placeholder="ex: 8" name="experience" />
               </div>
             </div>
             <div class="field-group">
@@ -323,9 +317,9 @@
                 <span>Expertise</span>
                 <span class="recap-val">{{ form.secteur }}</span>
               </div>
-              <div class="recap-row" *ngIf="selectedRole === 'EXPERT' && form.nbStartups">
+              <div class="recap-row" *ngIf="selectedRole === 'EXPERT' && form.anneesExperience">
                 <span>Expérience</span>
-                <span class="recap-val">{{ form.nbStartups }} ans</span>
+                <span class="recap-val">{{ form.anneesExperience }} ans</span>
               </div>
               <div class="recap-row" *ngIf="selectedRole === 'EXPERT' && form.startup">
                 <span>Organisation</span>

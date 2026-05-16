@@ -1,223 +1,419 @@
-<div class="porteur-wrapper">
+<!-- ╔══════════════════════════════════════════════════════════╗ -->
+<!-- ║  PORTEUR DASHBOARD — Angular Template                    ║ -->
+<!-- ╚══════════════════════════════════════════════════════════╝ -->
+<div class="shell" [class.sidebar-closed]="!sidebarOpen">
 
-  <!-- SIDEBAR -->
+  <!-- ══ SIDEBAR ══════════════════════════════════════════════ -->
   <aside class="sidebar">
-    <div class="brand"></div>
+    <div class="sidebar-logo">
+      <span class="logo-icon">⚡</span>
+      <span class="logo-text">StartupHub</span>
+    </div>
 
-    <nav>
-      <a class="nav-item active" (click)="goTo('/porteur')">
-        <svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17"><path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z"/></svg>
-        Tableau de bord
+    <nav class="sidebar-nav">
+      <a class="nav-item" [class.active]="page==='dashboard'"    (click)="goTo('/porteur')">
+        <span class="nav-icon">🏠</span><span class="nav-label">Tableau de bord</span>
       </a>
-      <a class="nav-item" (click)="goTo('/porteur/programme')">
-        <svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17"><path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-2 .9-2 2L3 19c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/></svg>
-        Mon programme
+      <a class="nav-item" [class.active]="page==='programme'"    (click)="goTo('/porteur/programme')">
+        <span class="nav-icon">🗺️</span><span class="nav-label">Programme</span>
       </a>
-      <a class="nav-item" (click)="goTo('/porteur/documents')">
-        <svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17"><path d="M20 6h-8l-2-2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2z"/></svg>
-        Mes documents
+      <a class="nav-item" [class.active]="page==='documents'"    (click)="goTo('/porteur/documents')">
+        <span class="nav-icon">📁</span><span class="nav-label">Documents</span>
       </a>
-      <a class="nav-item" (click)="goTo('/porteur/evaluations')">
-        <svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
-        Mes évaluations
+      <a class="nav-item" [class.active]="page==='evaluations'"  (click)="goTo('/porteur/evaluations')">
+        <span class="nav-icon">📊</span><span class="nav-label">Évaluations</span>
       </a>
-      <a class="nav-item" (click)="goTo('/porteur/messages')">
-        <svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
-        Mes messages
+      <a class="nav-item" [class.active]="page==='messages'"     (click)="goTo('/porteur/messages')">
+        <span class="nav-icon">💬</span><span class="nav-label">Messages</span>
       </a>
-      <a class="nav-item" (click)="goTo('/porteur/profil')">
-        <svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17"><path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/></svg>
-        Mon profil
+      <a class="nav-item" [class.active]="page==='profil'"       (click)="goTo('/porteur/profil')">
+        <span class="nav-icon">👤</span><span class="nav-label">Profil</span>
       </a>
-      <a class="nav-item" (click)="goTo('/porteur/parametres')">
-        <svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17"><path d="M19.14 12.94c.04-.3.06-.61.06-.94s-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32a.49.49 0 0 0-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54A.484.484 0 0 0 14 3h-4a.484.484 0 0 0-.47.41l-.36 2.54c-.59.24-1.13.56-1.62.94l-2.39-.96a.49.49 0 0 0-.59.22L2.74 9.47c-.11.2-.07.47.12.61l2.03 1.58c-.05.3-.07.62-.07.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
-        Paramètres
+      <a class="nav-item" [class.active]="page==='parametres'"   (click)="goTo('/porteur/parametres')">
+        <span class="nav-icon">⚙️</span><span class="nav-label">Paramètres</span>
       </a>
     </nav>
 
-    <a class="nav-item logout">
-      <svg viewBox="0 0 24 24" fill="currentColor" width="17" height="17"><path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.58L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z"/></svg>
-      Déconnexion
-    </a>
-  </aside>
-
-  <!-- MAIN -->
-  <main class="main">
-
-    <!-- TOPBAR -->
-    <header class="topbar">
-      <div class="topbar-left">
-        <button class="menu-btn">
-          <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22">
-            <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"/>
-          </svg>
-        </button>
-        <h1>Espace Porteur</h1>
+    <div class="sidebar-footer">
+      <div class="user-chip" (click)="showUserMenu = !showUserMenu">
+        <div class="user-avatar">{{ currentUser.initials }}</div>
+        <div class="user-info">
+          <span class="user-name">{{ currentUser.name }}</span>
+          <span class="user-role">Porteur de projet</span>
+        </div>
+        <span class="user-caret">⌄</span>
       </div>
-      <div class="topbar-right">
-        <div class="notif-btn">
-          <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4a1.5 1.5 0 0 0-3 0v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></svg>
-          <span class="notif-badge">3</span>
-        </div>
-        <div class="user-chip">
-          <div class="avatar">P</div>
-          <div class="user-info">
-            <span class="user-name">Porteur</span>
-            <span class="user-role">Startup</span>
-          </div>
-        </div>
-      </div>
-    </header>
-
-    <!-- CONTENU PRINCIPAL -->
-    <div class="content">
-
-      <!-- Welcome -->
-      <div class="welcome-card">
-        <div>
-          <h2>Bienvenue, Porteur 👋</h2>
-          <p>Voici l'état d'avancement de votre programme d'incubation.</p>
-        </div>
-        <img src="assets/porteur.png" class="welcome-img" />
-      </div>
-
-      <!-- KPI -->
-      <div class="kpi-grid">
-        <div class="kpi-card">
-          <div class="kpi-icon purple">
-            <svg viewBox="0 0 24 24" fill="white" width="20" height="20"><path d="M12 2a7 7 0 0 0-7 7c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74a7 7 0 0 0-7-7z"/></svg>
-          </div>
-          <div>
-            <div class="kpi-label">Phase actuelle</div>
-            <div class="kpi-value">{{ currentPhaseName }}</div>
-            <div class="kpi-sub">{{ currentPhaseIndex + 1 }} / {{ phases.length }}</div>
-          </div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-icon pink">
-            <svg viewBox="0 0 24 24" fill="white" width="20" height="20"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2z"/></svg>
-          </div>
-          <div>
-            <div class="kpi-label">Progression</div>
-            <div class="kpi-value">{{ progressPct }}%</div>
-            <div class="progress-bar"><div class="progress-fill" [style.width.%]="progressPct" style="background:#ec4899"></div></div>
-          </div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-icon green">
-            <svg viewBox="0 0 24 24" fill="white" width="20" height="20"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>
-          </div>
-          <div>
-            <div class="kpi-label">Prochain jalon</div>
-            <div class="kpi-value small">{{ nextJalon }}</div>
-          </div>
-        </div>
-        <div class="kpi-card">
-          <div class="kpi-icon blue">
-            <svg viewBox="0 0 24 24" fill="white" width="20" height="20"><path d="M12 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 12 2zm.5 14.5h-1v-6h1v6zm0-8h-1V7h1v1.5z"/></svg>
-          </div>
-          <div>
-            <div class="kpi-label">Durée totale</div>
-            <div class="kpi-value">{{ phases.length }} mois</div>
-            <div class="kpi-sub">Programme d'incubation</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Bottom grid -->
-      <div class="bottom-grid">
-
-        <!-- ══ MON PROGRAMME ══ -->
-        <div class="card">
-          <h3 class="card-title">Mon programme</h3>
-          <div class="phase-list">
-
-            <div class="phase-item"
-                 *ngFor="let phase of phases; let i = index"
-                 [class.active]="i === currentPhaseIndex">
-
-              <div class="phase-num"
-                   [class.active-num]="i === currentPhaseIndex"
-                   [style.background]="i === currentPhaseIndex ? phase.color : (i < currentPhaseIndex ? '#10b981' : '')">
-                <span *ngIf="i < currentPhaseIndex">✓</span>
-                <span *ngIf="i >= currentPhaseIndex">{{ i + 1 }}</span>
-              </div>
-
-              <div class="phase-icon" [style.background]="phase.iconBg">
-                {{ phase.icon }}
-              </div>
-
-              <div class="phase-body">
-                <div class="phase-row">
-                  <span class="phase-name">{{ phase.name }}</span>
-                  <span class="pill"
-                    [class.en-cours]="i === currentPhaseIndex"
-                    [class.a-venir]="i > currentPhaseIndex"
-                    [class.done]="i < currentPhaseIndex">
-                    {{ i < currentPhaseIndex ? 'Terminé' : i === currentPhaseIndex ? 'En cours' : 'À venir' }}
-                  </span>
-                  <span class="phase-date">{{ phase.duration }}</span>
-                </div>
-                <div class="phase-desc">{{ phase.items[0] }}</div>
-              </div>
-
-              <svg viewBox="0 0 24 24" width="16" fill="#9ca3af">
-                <path d="M9.29 6.71a1 1 0 0 0 0 1.41L13.17 12l-3.88 3.88a1 1 0 1 0 1.41 1.41l4.59-4.59a1 1 0 0 0 0-1.41L10.7 6.7a1 1 0 0 0-1.41.01z"/>
-              </svg>
-            </div>
-
-          </div>
-        </div>
-
-        <!-- Colonne droite -->
-        <div class="right-col">
-
-          <!-- RDV -->
-          <div class="card">
-            <h3 class="card-title">📅 Prochains rendez-vous</h3>
-            <div class="rdv-item">
-              <div class="rdv-date">
-                <span class="rdv-day">20</span>
-                <span class="rdv-month">MAI</span>
-              </div>
-              <div>
-                <div class="rdv-title">Atelier Design Thinking</div>
-                <div class="rdv-meta">🕙 10:00 - 12:00 &nbsp;📍 Salle de formation 1</div>
-              </div>
-            </div>
-            <button class="btn-outline">Voir tous les rendez-vous</button>
-          </div>
-
-          <!-- Docs -->
-          <div class="card">
-            <h3 class="card-title">📁 Documents récents</h3>
-            <div class="doc-item">
-              <span class="doc-icon">📄</span>
-              <span class="doc-name">Guide de l'incubation.pdf</span>
-              <span class="doc-date">10 Mai 2025</span>
-            </div>
-            <div class="doc-item">
-              <span class="doc-icon">📄</span>
-              <span class="doc-name">Business Model Canvas.pdf</span>
-              <span class="doc-date">8 Mai 2025</span>
-            </div>
-            <div class="doc-item">
-              <span class="doc-icon">📄</span>
-              <span class="doc-name">Charte de l'incubé.pdf</span>
-              <span class="doc-date">5 Mai 2025</span>
-            </div>
-            <button class="btn-outline">Voir tous les documents</button>
-          </div>
-
-          <!-- Aide -->
-          <div class="card">
-            <h3 class="card-title">💬 Besoin d'aide ?</h3>
-            <p class="aide-text">Notre équipe est là pour vous accompagner</p>
-            <button class="btn-primary">Contacter le support</button>
-          </div>
-
-        </div>
+      <div class="user-dropdown" *ngIf="showUserMenu">
+        <button class="drop-item" (click)="goTo('/porteur/profil'); showUserMenu=false">👤 Mon profil</button>
+        <button class="drop-item danger" (click)="logout()">🚪 Déconnexion</button>
       </div>
     </div>
-  </main>
+  </aside>
+
+  <!-- ══ TOPBAR ════════════════════════════════════════════════ -->
+  <header class="topbar">
+    <button class="burger" (click)="toggleSb()">
+      <span></span><span></span><span></span>
+    </button>
+    <div class="topbar-title">
+      <ng-container [ngSwitch]="page">
+        <span *ngSwitchCase="'dashboard'">Tableau de bord</span>
+        <span *ngSwitchCase="'programme'">Programme d'incubation</span>
+        <span *ngSwitchCase="'documents'">Mes documents</span>
+        <span *ngSwitchCase="'evaluations'">Mes évaluations</span>
+        <span *ngSwitchCase="'messages'">Messages</span>
+        <span *ngSwitchCase="'profil'">Mon profil</span>
+        <span *ngSwitchCase="'parametres'">Paramètres</span>
+      </ng-container>
+    </div>
+    <div class="topbar-actions">
+      <div class="topbar-avatar" (click)="showUserMenu = !showUserMenu">{{ currentUser.initials }}</div>
+    </div>
+  </header>
+
+  <!-- ══ MAIN ══════════════════════════════════════════════════ -->
+  <main class="main-content">
+
+    <!-- ─── DASHBOARD ─────────────────────────────────────── -->
+    <section *ngIf="page==='dashboard'" class="page-dashboard">
+
+      <!-- KPI Cards -->
+      <div class="kpi-grid">
+        <div class="kpi-card accent-indigo">
+          <div class="kpi-icon">🚀</div>
+          <div class="kpi-body">
+            <span class="kpi-value">{{ currentPhaseName }}</span>
+            <span class="kpi-label">Phase actuelle</span>
+          </div>
+        </div>
+        <div class="kpi-card accent-emerald">
+          <div class="kpi-icon">📈</div>
+          <div class="kpi-body">
+            <span class="kpi-value">{{ progressPct }}%</span>
+            <span class="kpi-label">Progression</span>
+          </div>
+          <div class="kpi-bar"><div class="kpi-bar-fill" [style.width.%]="progressPct"></div></div>
+        </div>
+        <div class="kpi-card accent-amber">
+          <div class="kpi-icon">🎯</div>
+          <div class="kpi-body">
+            <span class="kpi-value">{{ nextJalon }}</span>
+            <span class="kpi-label">Prochain jalon</span>
+          </div>
+        </div>
+        <div class="kpi-card accent-violet">
+          <div class="kpi-icon">📅</div>
+          <div class="kpi-body">
+            <span class="kpi-value" *ngIf="nextEvent">{{ nextEvent.titre }}</span>
+            <span class="kpi-value" *ngIf="!nextEvent">Aucun événement</span>
+            <span class="kpi-label">Prochain événement</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Content row -->
+      <div class="dash-row">
+
+        <!-- Événements à venir -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">📅 Événements à venir</h2>
+            <button class="btn-sm" (click)="go('programme')">Voir tout</button>
+          </div>
+          <div class="event-list">
+            <div class="event-item" *ngFor="let ev of upcomingEvents">
+              <div class="event-date-badge" [style.background]="typeColor(ev.type)">
+                <span class="ev-day">{{ ev.day }}</span>
+                <span class="ev-month">{{ ev.month }}</span>
+              </div>
+              <div class="event-info">
+                <p class="event-title">{{ ev.titre }}</p>
+                <p class="event-meta">{{ ev.heureDebut }} – {{ ev.heureFin }}
+                  <span *ngIf="ev.lieu"> · {{ ev.lieu }}</span>
+                </p>
+              </div>
+              <span class="event-type-pill" [style.background]="typeColor(ev.type)">{{ ev.typeLabel }}</span>
+            </div>
+            <div class="empty-state" *ngIf="!upcomingEvents.length">
+              <span class="empty-icon">🗓️</span>
+              <p>Aucun événement à venir</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Derniers documents -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">📁 Derniers documents</h2>
+            <button class="btn-sm" (click)="go('documents')">Voir tout</button>
+          </div>
+          <div class="doc-list">
+            <div class="doc-item" *ngFor="let d of documents.slice(0,5)">
+              <span class="doc-emoji">{{ docIcon(d.type) }}</span>
+              <div class="doc-info">
+                <p class="doc-name">{{ d.nom }}</p>
+                <p class="doc-meta">{{ d.taille }} · {{ d.uploadedAt | date:'dd/MM/yyyy' }}</p>
+              </div>
+              <span class="statut-pill" [style.background]="statutDocColor(d.statut)">{{ d.statut }}</span>
+            </div>
+            <div class="empty-state" *ngIf="!documents.length">
+              <span class="empty-icon">📂</span>
+              <p>Aucun document</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ─── PROGRAMME ──────────────────────────────────────── -->
+    <section *ngIf="page==='programme'" class="page-programme">
+      <div class="programme-header">
+        <h1>Programme d'incubation</h1>
+        <div class="progress-global">
+          <span>Progression globale</span>
+          <div class="progress-track">
+            <div class="progress-fill" [style.width.%]="progressPct"></div>
+          </div>
+          <strong>{{ progressPct }}%</strong>
+        </div>
+      </div>
+
+      <div class="phases-timeline">
+        <div class="phase-card" *ngFor="let phase of phases; let i = index"
+             [class]="'phase-card--' + phaseStatut(i)"
+             [style.--phase-color]="phase.couleur">
+          <div class="phase-connector" *ngIf="i < phases.length - 1"></div>
+
+          <div class="phase-number">{{ phase.numero }}</div>
+
+          <div class="phase-body">
+            <div class="phase-head">
+              <div class="phase-icon-wrap" [style.background]="phase.couleur + '22'">
+                <span class="phase-icone">{{ phase.icone }}</span>
+              </div>
+              <div class="phase-meta">
+                <h3 class="phase-titre">{{ phase.titre }}</h3>
+                <span class="phase-mois">{{ phase.mois }}</span>
+              </div>
+              <span class="phase-badge">{{ phaseStatutLabel(i) }}</span>
+            </div>
+            <p class="phase-desc">{{ phase.description }}</p>
+          </div>
+        </div>
+
+        <div class="empty-state" *ngIf="!phases.length">
+          <span class="empty-icon">🗺️</span>
+          <p>Aucune phase définie</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── DOCUMENTS ─────────────────────────────────────── -->
+    <section *ngIf="page==='documents'" class="page-documents">
+
+      <!-- Upload zone -->
+      <div class="upload-zone"
+           [class.dragging]="isDragging"
+           (dragover)="$event.preventDefault(); isDragging=true"
+           (dragleave)="isDragging=false"
+           (drop)="onDrop($event)">
+        <div class="upload-content">
+          <span class="upload-icon">☁️</span>
+          <p class="upload-text">Glissez-déposez un fichier ici</p>
+          <p class="upload-sub">ou</p>
+          <label class="btn-upload">
+            Choisir un fichier
+            <input type="file" hidden (change)="onFileSelected($event)">
+          </label>
+          <p class="upload-hint">PDF, DOCX, XLSX, PNG, JPG — max 10 MB</p>
+        </div>
+        <!-- Progress -->
+        <div class="upload-progress" *ngIf="isUploading">
+          <p class="upload-fname">{{ uploadFileName }}</p>
+          <div class="progress-track">
+            <div class="progress-fill" [style.width.%]="uploadProgress"></div>
+          </div>
+          <span>{{ uploadProgress }}%</span>
+        </div>
+      </div>
+
+      <!-- Search -->
+      <div class="doc-toolbar">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input class="search-input" placeholder="Rechercher un document…"
+                 [(ngModel)]="docSearch" (ngModelChange)="filterDocuments()">
+        </div>
+        <span class="doc-count">{{ filteredDocuments.length }} document(s)</span>
+      </div>
+
+      <!-- Table -->
+      <div class="card no-pad">
+        <table class="doc-table">
+          <thead>
+            <tr>
+              <th>Fichier</th>
+              <th>Type</th>
+              <th>Taille</th>
+              <th>Statut</th>
+              <th>Date</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let d of filteredDocuments">
+              <td class="doc-name-cell">
+                <span class="doc-emoji">{{ docIcon(d.type) }}</span>
+                {{ d.nom }}
+              </td>
+              <td><span class="type-tag">{{ d.type }}</span></td>
+              <td>{{ d.taille }}</td>
+              <td>
+                <span class="statut-pill" [style.background]="statutDocColor(d.statut)">{{ d.statut }}</span>
+              </td>
+              <td>{{ d.uploadedAt | date:'dd/MM/yyyy' }}</td>
+              <td>
+                <button class="btn-dl" (click)="downloadDoc(d)" title="Télécharger">⬇</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="empty-state" *ngIf="!filteredDocuments.length">
+          <span class="empty-icon">📂</span>
+          <p>Aucun document trouvé</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── ÉVALUATIONS ────────────────────────────────────── -->
+    <section *ngIf="page==='evaluations'" class="page-evaluations">
+      <div class="eval-grid">
+        <div class="eval-card" *ngFor="let ev of evaluations">
+          <div class="eval-header">
+            <div class="eval-score-circle" [class]="'score-' + scoreClass(avg(ev))">
+              <span>{{ avg(ev) }}</span>
+              <small>/100</small>
+            </div>
+            <div class="eval-meta">
+              <span class="eval-date">{{ ev.createdAt | date:'dd/MM/yyyy' }}</span>
+              <span class="eval-statut" [class]="'statut-' + ev.statut">{{ ev.statut }}</span>
+            </div>
+          </div>
+
+          <div class="score-bars">
+            <div class="score-row">
+              <span>IA</span>
+              <div class="bar-track"><div class="bar-fill" [style.width.%]="ev.scoreIA" style="--bar-color:#6366f1"></div></div>
+              <span>{{ ev.scoreIA }}</span>
+            </div>
+            <div class="score-row">
+              <span>Marché</span>
+              <div class="bar-track"><div class="bar-fill" [style.width.%]="ev.scoreMarket" style="--bar-color:#3b82f6"></div></div>
+              <span>{{ ev.scoreMarket }}</span>
+            </div>
+            <div class="score-row">
+              <span>Équipe</span>
+              <div class="bar-track"><div class="bar-fill" [style.width.%]="ev.scoreTeam" style="--bar-color:#10b981"></div></div>
+              <span>{{ ev.scoreTeam }}</span>
+            </div>
+            <div class="score-row">
+              <span>Tech</span>
+              <div class="bar-track"><div class="bar-fill" [style.width.%]="ev.scoreTech" style="--bar-color:#f59e0b"></div></div>
+              <span>{{ ev.scoreTech }}</span>
+            </div>
+            <div class="score-row">
+              <span>Finance</span>
+              <div class="bar-track"><div class="bar-fill" [style.width.%]="ev.scoreFinance" style="--bar-color:#ef4444"></div></div>
+              <span>{{ ev.scoreFinance }}</span>
+            </div>
+          </div>
+
+          <p class="eval-comment" *ngIf="ev.commentaire">💬 {{ ev.commentaire }}</p>
+        </div>
+      </div>
+      <div class="empty-state" *ngIf="!evaluations.length">
+        <span class="empty-icon">📊</span>
+        <p>Aucune évaluation disponible</p>
+      </div>
+    </section>
+
+    <!-- ─── MESSAGES ──────────────────────────────────────── -->
+    <section *ngIf="page==='messages'" class="page-messages">
+      <!-- Contacts -->
+      <div class="contacts-panel">
+        <div class="contacts-search">
+          <span>💬</span> Conversations
+        </div>
+        <div class="contact-list">
+          <div class="contact-item" *ngFor="let c of contacts"
+               [class.active]="c === activeContact"
+               (click)="selectContact(c)">
+            <div class="contact-avatar">{{ c.substring(0,2).toUpperCase() }}</div>
+            <span class="contact-email">{{ c }}</span>
+          </div>
+          <div class="empty-state sm" *ngIf="!contacts.length">
+            <p>Aucun contact</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chat -->
+      <div class="chat-panel">
+        <div class="chat-header" *ngIf="activeContact">
+          <div class="contact-avatar">{{ activeContact.substring(0,2).toUpperCase() }}</div>
+          <span>{{ activeContact }}</span>
+        </div>
+        <div class="chat-placeholder" *ngIf="!activeContact">
+          <span class="empty-icon">💬</span>
+          <p>Sélectionnez une conversation</p>
+        </div>
+        <div class="messages-list" *ngIf="activeContact">
+          <div class="msg-bubble" *ngFor="let m of messages"
+               [class.mine]="isMine(m)" [class.theirs]="!isMine(m)">
+            <p class="msg-text">{{ m.content }}</p>
+            <span class="msg-time">{{ m.sentAt | date:'HH:mm' }}</span>
+          </div>
+        </div>
+        <div class="chat-input" *ngIf="activeContact">
+          <input class="msg-input" placeholder="Votre message…"
+                 [(ngModel)]="newMessage" (keyup.enter)="sendMsg()">
+          <button class="btn-send" (click)="sendMsg()">➤</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── PROFIL ─────────────────────────────────────────── -->
+    <section *ngIf="page==='profil'" class="page-profil">
+      <div class="profil-card">
+        <div class="profil-avatar-lg">{{ currentUser.initials }}</div>
+        <h2 class="profil-name">{{ currentUser.name }}</h2>
+        <p class="profil-email">{{ currentUser.email }}</p>
+        <span class="profil-role-badge">Porteur de projet</span>
+        <div class="profil-stats">
+          <div class="p-stat"><span class="p-stat-val">{{ phases.length }}</span><span class="p-stat-label">Phases</span></div>
+          <div class="p-stat"><span class="p-stat-val">{{ documents.length }}</span><span class="p-stat-label">Documents</span></div>
+          <div class="p-stat"><span class="p-stat-val">{{ evaluations.length }}</span><span class="p-stat-label">Évaluations</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── PARAMÈTRES ─────────────────────────────────────── -->
+    <section *ngIf="page==='parametres'" class="page-parametres">
+      <div class="card param-card">
+        <h2>⚙️ Paramètres du compte</h2>
+        <p class="param-info">Cette section sera bientôt disponible.</p>
+        <button class="btn-danger" (click)="logout()">🚪 Se déconnecter</button>
+      </div>
+    </section>
+
+  </main><!-- /main-content -->
+
+</div><!-- /shell -->
+
+<!-- ══ TOASTS ════════════════════════════════════════════════════ -->
+<div class="toast-container">
+  <div class="toast" *ngFor="let t of toasts" [class]="'toast--' + t.type">
+    {{ t.msg }}
+  </div>
 </div>
